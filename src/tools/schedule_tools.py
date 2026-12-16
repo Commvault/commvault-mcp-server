@@ -49,7 +49,7 @@ def enable_schedule(schedule_id: Annotated[str, Field(description="The schedule 
     Enables a schedule with the given schedule id.
     """
     try:
-        return commvault_api_client.post(f"/Schedules/task/Action/Enable", data={"taskId": schedule_id})
+        return commvault_api_client.post("Schedules/task/Action/Enable", data={"taskId": schedule_id})
     except Exception as e:
         logger.error(f"Error enabling schedule: {e}")
         return ToolError({"error": str(e)})
@@ -59,7 +59,7 @@ def disable_schedule(schedule_id: Annotated[str, Field(description="The schedule
     Disables a schedule with the given schedule id.
     """
     try:
-        return commvault_api_client.post(f"/Schedules/task/Action/Disable", data={"taskId": schedule_id})
+        return commvault_api_client.post("Schedules/task/Action/Disable", data={"taskId": schedule_id})
     except Exception as e:
         logger.error(f"Error disabling schedule: {e}")
         return ToolError({"error": str(e)})
