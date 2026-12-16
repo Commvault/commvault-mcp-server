@@ -211,8 +211,13 @@ class CommvaultApiClient:
                     raise Exception("Invalid response format from server")
                 
             except requests.exceptions.HTTPError as e:
+                status = e.response.status_code
+                # Client errors (4xx) are deterministic: retrying the same request cannot
+                # succeed, so fail fast. 401 is handled above; 408/429 are transient.
+                if 400 <= status < 500 and status not in (401, 408, 429):
+                    raise
                 # Let the 401 handling above take care of auth errors
-                if e.response.status_code != 401:
+                if status != 401:
                     retries += 1
                     if retries > max_retries:
                         raise
