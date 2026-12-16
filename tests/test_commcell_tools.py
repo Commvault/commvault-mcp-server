@@ -104,8 +104,10 @@ def find_job_by_status(data, target_status):
 
 async def test_tool_functionality(mcp_server):
     async with Client(mcp_server) as client:
-        result = await client.call_tool("get_job_detail", {"job_id": 99999999})
-        
+        result = await client.call_tool("get_job_detail", {"job_id": 99999999}, raise_on_error=False)
+
+        # A failing tool must be reported as an MCP error (isError=true), not as a successful result.
+        assert result.is_error, "Expected get_job_detail to report an MCP error for a non-existent job"
         response_text = result.content[0].text if hasattr(result, 'content') else result[0].text
         expected_error = "No job found with ID: 99999999"
         assert expected_error in response_text, f"Expected specific error message, got: {response_text}"

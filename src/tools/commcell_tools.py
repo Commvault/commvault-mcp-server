@@ -35,7 +35,7 @@ def get_sla_status() -> dict:
         return sla_status
     except Exception as e:
         logger.error(f"Error retrieving SLA status: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 def get_security_posture():
     """
@@ -48,7 +48,7 @@ def get_security_posture():
         return security_posture
     except Exception as e:
         logger.error(f"Error retrieving security posture: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
 
 def get_security_score():
     """
@@ -65,7 +65,7 @@ def get_security_score():
         return response
     except Exception as e:
         logger.error(f"Error retrieving security score: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
 
 def get_storage_space_utilization():
     """
@@ -78,7 +78,7 @@ def get_storage_space_utilization():
         return format_report_dataset_response(api_response)
     except Exception as e:
         logger.error(f"Error retrieving storage space utilization: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
 
 def get_commcell_details() -> dict:
     """
@@ -89,7 +89,7 @@ def get_commcell_details() -> dict:
         return format_report_dataset_response(api_response)
     except Exception as e:
         logger.error(f"Error retrieving commcell details: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
 
 def get_entity_counts() -> dict:
     """
@@ -100,7 +100,7 @@ def get_entity_counts() -> dict:
         return format_report_dataset_response(api_response)
     except Exception as e:
         logger.error(f"Error retrieving entity counts: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 def create_send_logs_job_for_commcell(emailid: Annotated[str, Field(description="The email id to send logs to.")], commcell_name: Annotated[str, Field(description="The commcell name for which to send logs.")]) -> dict:
     """
@@ -175,7 +175,7 @@ def create_send_logs_job_for_commcell(emailid: Annotated[str, Field(description=
         return commvault_api_client.post("createtask", data=data)
     except Exception as e:
         logger.error(f"Error creating send logs job for commcell: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 COMMCELL_MANAGEMENT_TOOLS = [
     get_sla_status,

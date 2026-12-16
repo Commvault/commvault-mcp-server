@@ -32,7 +32,7 @@ def get_schedules_list() -> dict:
         return filter_schedules_response(response)
     except Exception as e:
         logger.error(f"Error retrieving schedule list: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 def get_schedule_properties(schedule_id: Annotated[str, Field(description="The schedule id to retrieve properties for.")]) -> dict:
     """
@@ -42,7 +42,7 @@ def get_schedule_properties(schedule_id: Annotated[str, Field(description="The s
         return commvault_api_client.get(f"Schedule/{schedule_id}")
     except Exception as e:
         logger.error(f"Error retrieving schedule properties: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 def enable_schedule(schedule_id: Annotated[str, Field(description="The schedule id to enable.")]) -> dict:
     """
@@ -52,7 +52,7 @@ def enable_schedule(schedule_id: Annotated[str, Field(description="The schedule 
         return commvault_api_client.post(f"/Schedules/task/Action/Enable", data={"taskId": schedule_id})
     except Exception as e:
         logger.error(f"Error enabling schedule: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 def disable_schedule(schedule_id: Annotated[str, Field(description="The schedule id to disable.")]) -> dict:
     """
@@ -62,7 +62,7 @@ def disable_schedule(schedule_id: Annotated[str, Field(description="The schedule
         return commvault_api_client.post(f"/Schedules/task/Action/Disable", data={"taskId": schedule_id})
     except Exception as e:
         logger.error(f"Error disabling schedule: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
 
 SCHEDULE_MANAGEMENT_TOOLS = [
     get_schedules_list,

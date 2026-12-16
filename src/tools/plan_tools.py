@@ -35,7 +35,7 @@ def get_plan_list(only_s3_vault_compatible: Annotated[bool, Field(description="W
         return response
     except Exception as e:
         logger.error(f"Error retrieving plan list: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 def get_plan_properties(plan_id: Annotated[str, Field(description="The plan id to retrieve properties for.")]) -> dict:
     """
@@ -45,7 +45,7 @@ def get_plan_properties(plan_id: Annotated[str, Field(description="The plan id t
         return commvault_api_client.get(f"v4/plan/summary/{plan_id}")
     except Exception as e:
         logger.error(f"Error retrieving plan properties: {e}")
-        return ToolError({"error": str(e)})
+        raise ToolError({"error": str(e)})
     
 PLAN_MANAGEMENT_TOOLS = [
     get_plan_list,
