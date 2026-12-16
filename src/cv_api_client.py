@@ -75,8 +75,10 @@ class CommvaultApiClient:
         except ValueError as e:
             logger.error(f"Invalid endpoint: {e}")
             raise Exception("Invalid endpoint")
-        
-        return urljoin(self.base_url, sanitized_endpoint)
+
+        # Endpoints are always relative to base_url. A leading '/' would make urljoin
+        # resolve against the host root and drop the '/commandcenter/api/' prefix.
+        return urljoin(self.base_url, sanitized_endpoint.lstrip('/'))
 
     def _refresh_access_token(self) -> bool:
         """

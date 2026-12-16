@@ -96,7 +96,7 @@ def get_entity_counts() -> dict:
     Gets the total count of entities, including servers, VMs, laptops, and users, within the CommCell environment.
     """
     try:
-        api_response = commvault_api_client.get("/cr/reportsplusengine/datasets/d0a73c45-b06d-4358-8d7e-d55d428ba75c/data?cache=true&parameter.i_dashboardtype=commcell&datasource=2")
+        api_response = commvault_api_client.get("cr/reportsplusengine/datasets/d0a73c45-b06d-4358-8d7e-d55d428ba75c/data?cache=true&parameter.i_dashboardtype=commcell&datasource=2")
         return format_report_dataset_response(api_response)
     except Exception as e:
         logger.error(f"Error retrieving entity counts: {e}")
